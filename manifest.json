@@ -1,0 +1,25 @@
+{
+  "name": "Калькулятор сердечно-сосудистого риска (ESC/EAS 2025 + МЗ РБ № 38)",
+  "short_name": "ССР ESC 2025",
+  "description": "Оценка сердечно-сосудистого риска (SCORE2, SCORE2-OP, ASCVD) и подбор терапии по ESC/EAS 2025 и Клиническому протоколу МЗ РБ № 38",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='40' fill='url(%23g)'/%3E%3Cpath d='M96 146C96 146 42 110 42 72C42 54 56 40 73 40C84 40 92 46 96 54C100 46 108 40 119 40C136 40 150 54 150 72C150 110 96 146 96 146Z' fill='%23ef4444' stroke='%23ffffff' stroke-width='6'/%3E%3Cpolyline points='58,84 78,84 86,66 98,104 108,78 115,84 134,84' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='108' fill='url(%23g)'/%3E%3Cpath d='M256 390C256 390 112 294 112 192C112 144 150 106 196 106C224 106 246 122 256 144C266 122 288 106 316 106C362 106 400 144 400 192C400 294 256 390 256 390Z' fill='%23ef4444' stroke='%23ffffff' stroke-width='16'/%3E%3Cpolyline points='154,224 208,224 230,176 262,278 288,208 308,224 358,224' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
