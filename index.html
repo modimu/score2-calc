@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f4c81">
+<title>Калькулятор СС риска: ESC/EAS 2025 и МЗ РБ № 38</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <h1>Калькулятор сердечно-сосудистого риска и тактики терапии</h1>
+    <p>Актуализация: <strong>ESC/EAS Focused Update 2025 (Table 3 &amp; Box 1)</strong>, <strong>ACC/AHA ASCVD (20–39 лет)</strong> и <strong>Клинический протокол МЗ РБ от 25.04.2026 № 38</strong></p>
+  </header>
+
+  <div class="grid-main">
+    <section class="card">
+      <h2>1. Основные параметры и лабораторные показатели</h2>
+      <div class="row2">
+        <div class="fg">
+          <label for="age">Возраст (лет)</label>
+          <input type="number" id="age" value="54" min="20" max="89">
+        </div>
+        <div class="fg">
+          <label for="sex">Пол</label>
+          <select id="sex">
+            <option value="M">Мужской</option>
+            <option value="F">Женский</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label for="reg">Регион риска (SCORE2)</label>
+          <select id="reg">
+            <option value="low">Низкий риск (Зап. Европа)</option>
+            <option value="mod">Умеренный риск</option>
+            <option value="high">Высокий риск</option>
+            <option value="vhigh" selected>Очень высокий риск (РБ, РФ и др.)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="smoke">Статус курения</label>
+          <select id="smoke">
+            <option value="0">Не курит</option>
+            <option value="1">Курит в настоящее время</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label for="sbp">САД (мм рт.ст.)</label>
+          <input type="number" id="sbp" value="145" min="80" max="260">
+        </div>
+        <div class="fg">
+          <label for="dbp">ДАД (мм рт.ст.)</label>
+          <input type="number" id="dbp" value="90" min="40" max="160">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label for="hr">ЧСС в покое (уд/мин)</label>
+          <input type="number" id="hr" value="76" min="35" max="180">
+        </div>
+        <div class="fg">
+          <label for="ua">Мочевая кислота (мкмоль/л)</label>
+          <input type="number" id="ua" value="340" min="100" max="1200">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label for="tc">Общий холестерин (ммоль/л)</label>
+          <input type="number" id="tc" value="5.6" step="0.1" min="2.0" max="20.0">
+        </div>
+        <div class="fg">
+          <label for="hdl">ХС-ЛВП (ммоль/л)</label>
+          <input type="number" id="hdl" value="1.1" step="0.1" min="0.3" max="4.0">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label for="ldl">ХС-ЛНП (ммоль/л)</label>
+          <input type="number" id="ldl" value="3.6" step="0.1" min="0.5" max="15.0">
+        </div>
+        <div class="fg">
+          <label for="tg">Триглицериды (ммоль/л)</label>
+          <input type="number" id="tg" value="1.6" step="0.1" min="0.3" max="30.0">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="fg">
+          <label for="cr">Креатинин (мкмоль/л)</label>
+          <input type="number" id="cr" value="85" min="30" max="1500">
+        </div>
+        <div class="fg">
+          <label>Рост (см) / Вес (кг)</label>
+          <div class="row2-tight">
+            <input type="number" id="ht" value="175" min="120" max="225" title="Рост, см">
+            <input type="number" id="wt" value="82" min="35" max="250" title="Вес, кг">
+          </div>
+        </div>
+      </div>
+
+      <div class="badges-calc" id="calcBadges"></div>
+
+      <div class="chk-list" style="margin-top:8px;">
+        <label class="chk">
+          <input type="checkbox" id="on_bp_meds">
+          <span>Прием антигипертензивных препаратов</span>
+          <span class="tag t-info">МЗ РБ / ASCVD</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="on_statin">
+          <span>Уже принимает статины</span>
+          <span class="tag t-info">Коррекция</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Клинические состояния и усилители риска (ESC/EAS 2025)</h2>
+      <div class="chk-list">
+        <label class="chk">
+          <input type="checkbox" id="c_ascvd">
+          <span><strong>Документированное АССЗ</strong> (ИМ, ОКС, стенокардия, реваскуляризация, инсульт, ТИА, ЗПА или бляшка &gt; 50% в сонной/бедренной артерии / CAC &gt; 300)</span>
+          <span class="tag t-vhigh">Очень высокий</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="c_rec">
+          <span>Повторное сосудистое событие за последние 2 года на фоне приема максимально переносимых статинов</span>
+          <span class="tag t-ext">Экстремальный (IIb)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="c_dm">
+          <span><strong>Сахарный диабет (1 или 2 типа)</strong></span>
+          <span class="tag t-high">Оценка ПОМ</span>
+        </label>
+
+        <div id="dmPanel" class="dm-panel" style="display:none;">
+          <div class="dm-title">Оценка поражения органов-мишеней (ПОМ) и факторов при диабете (Table 3):</div>
+          <label class="chk dm-sub">
+            <input type="checkbox" id="dm_tod">
+            <span>Тяжелое ПОМ при СД (СКФ &lt; 45, или СКФ 45–59 + микроальбуминурия, или протеинурия А/Кр &gt; 300 мг/г, или микрососудистые поражения ≥ 3 локализаций)</span>
+          </label>
+          <label class="chk dm-sub">
+            <input type="checkbox" id="dm_3rf">
+            <span>Наличие ≥ 3 больших ФР (возраст, АГ, дислипидемия, курение, ожирение) или ранний дебют СД1 с длительностью &gt; 20 лет</span>
+          </label>
+          <label class="chk dm-sub">
+            <input type="checkbox" id="dm_10y">
+            <span>Длительность СД ≥ 10 лет или наличие 1–2 дополнительных ФР без тяжелого ПОМ</span>
+          </label>
+        </div>
+
+        <label class="chk" id="ckdRow">
+          <input type="checkbox" id="c_ckd">
+          <span><strong>Хроническая болезнь почек</strong> (автоматически по СКФ или альбуминурии)</span>
+          <span class="tag t-high" id="ckdTag">Высокий / Оч. высокий</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="c_fh">
+          <span>Семейная гиперхолестеринемия (СГХС) или ХС-ЛНП &gt; 4,9 / ОХ &gt; 8,0 ммоль/л</span>
+          <span class="tag t-high">Высокий риск</span>
+        </label>
+
+        <div class="sub-hdr">Модификаторы риска за пределами SCORE2 / SCORE2-OP (ESC/EAS 2025, Box 1 — Класс IIa):</div>
+
+        <label class="chk">
+          <input type="checkbox" id="m_plaque">
+          <span>Субклинический коронарный атеросклероз по визуализации или индекс CAC 1–300</span>
+          <span class="tag t-mod">Модификатор (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_lpa">
+          <span>Повышенный липопротеин(а): Лп(а) &gt; 50 мг/дл (&gt; 105 нмоль/л)</span>
+          <span class="tag t-mod">Биомаркер (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_crp">
+          <span>Стойко повышенный высокочувствительный СРБ (hs-CRP &gt; 2 мг/л)</span>
+          <span class="tag t-mod">Биомаркер (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_fam">
+          <span>Семейный анамнез ранних ССЗ (мужчины &lt; 55 лет, женщины &lt; 60 лет)</span>
+          <span class="tag t-mod">Box 1 (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_imm">
+          <span>Хронические иммуноопосредованные / воспалительные заболевания (РА, псориаз, СКВ и др.)</span>
+          <span class="tag t-mod">Box 1 (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_hiv">
+          <span>ВИЧ-инфекция (для лиц ≥ 40 лет — прямое показание к статинам, Класс I)</span>
+          <span class="tag t-high">ВИЧ ≥40: статин (I)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_preg">
+          <span>Преждевременная менопауза в анамнезе, преэклампсия или гестационная АГ</span>
+          <span class="tag t-mod">Box 1 (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_stress">
+          <span>Симптомы стресса, психосоциальные стрессоры, тяжелые психические расстройства или социальная депривация</span>
+          <span class="tag t-mod">Box 1 (IIa)</span>
+        </label>
+
+        <label class="chk">
+          <input type="checkbox" id="m_osa">
+          <span>Синдром обструктивного апноэ сна (СОАС), гиподинамия или этническая группа высокого риска</span>
+          <span class="tag t-mod">Box 1 (IIa)</span>
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <details class="contra-full">
+    <summary>Укажите возможные противопоказания для назначения препаратов</summary>
+    <div class="contra-grid">
+      <label class="chk"><input type="checkbox" id="p_preg"><span>Беременность, лактация или планирование беременности (без надежной контрацепции)</span></label>
+      <label class="chk"><input type="checkbox" id="p_liver"><span>Активные заболевания печени / стойкое повышение АЛТ, АСТ &gt; 3 ВГН</span></label>
+      <label class="chk"><input type="checkbox" id="p_myo"><span>Миопатия / повышение КФК &gt; 5 ВГН / непереносимость статинов</span></label>
+      <label class="chk"><input type="checkbox" id="p_ddi"><span>Прием циклоспорина, гемфиброзила или ингибиторов протеазы ВИЧ (взаимодействия)</span></label>
+      <label class="chk"><input type="checkbox" id="p_angio"><span>Отек Квинке или выраженный сухой кашель на иАПФ в анамнезе</span></label>
+      <label class="chk"><input type="checkbox" id="p_hyperk"><span>Гиперкалиемия (&gt; 5,0 ммоль/л) или двусторонний стеноз почечных артерий</span></label>
+      <label class="chk"><input type="checkbox" id="p_avb"><span>АВ-блокада II–III степени / синдром слабости синусового узла / брадикардия &lt; 50 уд/мин</span></label>
+      <label class="chk"><input type="checkbox" id="p_asthma"><span>Бронхиальная астма или тяжелая ХОБЛ (противопоказание к бета-блокаторам)</span></label>
+      <label class="chk"><input type="checkbox" id="p_gout"><span>Подагра в анамнезе / гипокалиемия / непереносимость сульфонамидов (ограничение тиазидных/тиазидоподобных диуретиков)</span></label>
+      <label class="chk"><input type="checkbox" id="p_gall"><span>Желчнокаменная болезнь (ЖКБ) / острый или хронический панкреатит в анамнезе</span></label>
+      <label class="chk"><input type="checkbox" id="p_afib"><span>Фибрилляция предсердий или высокий риск кровотечений (ограничение высоких доз n-3 ПНЖК / АСК)</span></label>
+      <label class="chk"><input type="checkbox" id="p_spiro"><span>Непереносимость спиронолактона (гинекомастия / мастодиния)</span></label>
+    </div>
+  </details>
+
+  <section id="ascvdSim" class="sim-box" style="display:none;">
+    <h3>Симулятор снижения пожизненного риска (ACC/AHA ASCVD, 20–39 лет)</h3>
+    <div class="sim-grid">
+      <label class="chk"><input type="checkbox" id="sim_smoke"><span>Полный отказ от курения</span></label>
+      <label class="chk"><input type="checkbox" id="sim_bp"><span>Контроль САД до 120 мм рт.ст.</span></label>
+      <label class="chk"><input type="checkbox" id="sim_ldl"><span>Снижение ХС-ЛНП на 50% (статин)</span></label>
+      <label class="chk"><input type="checkbox" id="sim_asp"><span>Низкие дозы АСК (по показаниям)</span></label>
+    </div>
+    <div id="simRes" class="sim-res"></div>
+  </section>
+
+  <section id="resBanner" class="banner">
+    <div class="ban-top">
+      <div>
+        <div class="ban-lbl" id="bModel">Модель оценки: SCORE2 (ESC/EAS 2025)</div>
+        <div class="ban-val" id="bPct">7.5%</div>
+      </div>
+      <div class="ban-badge" id="bCat">Умеренный риск</div>
+    </div>
+    <div class="ban-sub" id="bSub"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Клиническая интерпретация и персонализированная тактика лечения</h2>
+    <div id="recBody" class="rec-body"></div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="btnCopy">Скопировать заключение для медицинской карты</button>
+      <button type="button" class="btn-sec" id="btnReset">Сбросить параметры</button>
+    </div>
+    <div id="copyToast" class="toast" style="display:none;">Заключение скопировано в буфер обмена</div>
+  </section>
+
+  <footer class="ftr">
+    Подготовлено Герасимёнком Дмитрием Станиславовичем, Минск, БГМУ | <a href="mailto:modimu@mail.ru">modimu@mail.ru</a>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
